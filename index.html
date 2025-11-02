@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>Freski AI - Kościół pw. św. Barbary w Małej Kamienicy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fdfdfd;
+        }
+        
+        .blog-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        
+        .blog-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .blog-title {
+            font-size: 2.8em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        
+        .blog-meta {
+            color: #666;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .blog-meta .author {
+            font-weight: bold;
+            color: #34495e;
+        }
+        
+        .blog-content {
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+        
+        .blog-content p {
+            margin-bottom: 24px;
+            text-align: justify;
+        }
+        
+        .intro-text {
+            font-size: 1.3em;
+            font-style: italic;
+            color: #555;
+            background: #f8f9fa;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            color: #2c3e50;
+            margin: 40px 0 20px 0;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 8px;
+        }
+        
+        .image-comparison {
+            margin: 40px 0;
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .comparison-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .comparison-title {
+            font-size: 1.4em;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .comparison-description {
+            color: #666;
+            font-style: italic;
+        }
+        
+        .images-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .image-container {
+            text-align: center;
+            position: relative;
+        }
+        
+        .image-label {
+            font-size: 1em;
+            font-weight: bold;
+            color: #34495e;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .original-label {
+            color: #e74c3c;
+        }
+        
+        .ai-label {
+            color: #27ae60;
+        }
+        
+        .image-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            cursor: pointer;
+        }
+        
+        .fullscreen-icon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 30px;
+            height: 30px;
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 10;
+        }
+        
+        .fullscreen-icon:hover {
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+        
+        .image-wrapper:hover .fullscreen-icon {
+            opacity: 1;
+        }
+        
+        .fullscreen-icon::before {
+            content: "⛶";
+            color: white;
+            font-size: 16px;
+            line-height: 1;
+        }
+        
+        /* Modal dla fullscreen */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.show {
+            display: flex;
+        }
+        
+        .modal-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1001;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s ease;
+        }
+        
+        .modal-close:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        
+        .modal-image {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 8px;
+            transition: none;
+        }
+        
+        .modal-image:hover {
+            transform: none;
+        }
+        
+        .conclusion {
+            background: #e8f4f8;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 40px 0;
+            border-left: 4px solid #3498db;
+        }
+        
+        .conclusion h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        
+        @media (max-width: 768px) {
+            .blog-container {
+                margin: 10px;
+                padding: 15px;
+            }
+            
+            .blog-title {
+                font-size: 2.2em;
+            }
+            
+            .intro-text {
+                font-size: 1.1em;
+                padding: 15px;
+            }
+        }
+    </style>
+    <script>
+        function openModal(imageSrc, imageAlt) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            modal.classList.add('show');
+            modalImage.src = imageSrc;
+            modalImage.alt = imageAlt;
+            document.body.style.overflow = 'hidden'; // Zapobieganie przewijaniu
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto'; // Przywrócenie przewijania
+        }
+        
+        // Zamknięcie modala po kliknięciu poza zdjęciem
+        window.onclick = function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+        
+        // Zamknięcie modala klawiszem Escape
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</head>
+<body>
+    <div class="blog-container">
+        <header class="blog-header">
+            <h1 class="blog-title">Sztuczna Inteligencja odkrywa piękno fresków w Małej Kamienicy</h1>
+            <div class="blog-meta">
+                <span class="author">Maciej Zieliński</span> • <span class="date">2 listopada 2025</span>
+            </div>
+        </header>
+        
+        <main class="blog-content">
+            <p>Podczas dzisiejszej mszy w kościele pw. św. Barbary w Małej Kamienicy zauważyłem coś, co przykuło moją uwagę. Choć prace renowacyjne fresków są widocznie w toku, zastanawiałem się, jak będzie to wyglądać po zakończeniu prac.</p>
+            
+            <p>Postanowiłem przeprowadzić eksperyment. Wykonałem kilka zdjęć i poddałem je obróbce przy użyciu zaawansowanych algorytmów AI.</p>
+            
+            
+            <div class="image-comparison">
+                <div class="comparison-header">
+                    <h3 class="comparison-title">Fresk nad drzwiami</h3>
+                </div>
+                <div class="images-wrapper">
+                    <div class="image-container">
+                        <div class="image-label original-label">Stan obecny</div>
+                        <div class="image-wrapper">
+                            <img src="img/1-0.jpg" alt="Oryginalne zdjęcie fresku w kościele" onclick="openModal('img/1-0.jpg', 'Oryginalne zdjęcie fresku w kościele')" />
+                            <div class="fullscreen-icon" onclick="openModal('img/1-0.jpg', 'Oryginalne zdjęcie fresku w kościele')"></div>
+                        </div>
+                    </div>
+                    <div class="image-container">
+                        <div class="image-label ai-label">Wizja AI</div>
+                        <div class="image-wrapper">
+                            <img src="img/1-1.png" alt="Zdjęcie fresku po przetworzeniu przez AI" onclick="openModal('img/1-1.png', 'Zdjęcie fresku po przetworzeniu przez AI')" />
+                            <div class="fullscreen-icon" onclick="openModal('img/1-1.png', 'Zdjęcie fresku po przetworzeniu przez AI')"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="image-comparison">
+                <div class="comparison-header">
+                    <h3 class="comparison-title">Fresk po prawej stronie</h3>
+                    <p class="comparison-description">Musiałem zasugerować AI, że na głównym fresku jest postać mężczyzny trzymającego laskę prawą ręką.</p>
+                </div>
+                <div class="images-wrapper">
+                    <div class="image-container">
+                        <div class="image-label original-label">Stan obecny</div>
+                        <div class="image-wrapper">
+                            <img src="img/2-0.jpg" alt="Oryginalne zdjęcie fresku w kościele" onclick="openModal('img/2-0.jpg', 'Oryginalne zdjęcie fresku w kościele')" />
+                            <div class="fullscreen-icon" onclick="openModal('img/2-0.jpg', 'Oryginalne zdjęcie fresku w kościele')"></div>
+                        </div>
+                    </div>
+                    <div class="image-container">
+                        <div class="image-label ai-label">Wizja AI</div>
+                        <div class="image-wrapper">
+                            <img src="img/2-1.png" alt="Zdjęcie fresku po przetworzeniu przez AI" onclick="openModal('img/2-1.png', 'Zdjęcie fresku po przetworzeniu przez AI')" />
+                            <div class="fullscreen-icon" onclick="openModal('img/2-1.png', 'Zdjęcie fresku po przetworzeniu przez AI')"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="image-comparison">
+                <div class="comparison-header">
+                    <h3 class="comparison-title">Ołtarz</h3>
+                </div>
+                <div class="images-wrapper">
+                    <div class="image-container">
+                        <div class="image-label original-label">Stan obecny</div>
+                        <div class="image-wrapper">
+                            <img src="img/3-0.jpg" alt="Oryginalne zdjęcie fresku w kościele" onclick="openModal('img/3-0.jpg', 'Oryginalne zdjęcie fresku w kościele')" />
+                            <div class="fullscreen-icon" onclick="openModal('img/3-0.jpg', 'Oryginalne zdjęcie fresku w kościele')"></div>
+                        </div>
+                    </div>
+                    <div class="image-container">
+                        <div class="image-label ai-label">Wizja AI</div>
+                        <div class="image-wrapper">
+                            <img src="img/3-1.png" alt="Zdjęcie fresku po przetworzeniu przez AI" onclick="openModal('img/3-1.png', 'Zdjęcie fresku po przetworzeniu przez AI')" />
+                            <div class="fullscreen-icon" onclick="openModal('img/3-1.png', 'Zdjęcie fresku po przetworzeniu przez AI')"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="image-comparison">
+                <div class="comparison-header">
+                    <h3 class="comparison-title">Fresk na lewo od ołtarza</h3>
+                </div>
+                <div class="images-wrapper">
+                    <div class="image-container">
+                        <div class="image-label original-label">Stan obecny</div>
+                        <div class="image-wrapper">
+                            <img src="img/4-0.jpg" alt="Oryginalne zdjęcie fresku w kościele" onclick="openModal('img/4-0.jpg', 'Oryginalne zdjęcie fresku w kościele')" />
+                            <div class="fullscreen-icon" onclick="openModal('img/4-0.jpg', 'Oryginalne zdjęcie fresku w kościele')"></div>
+                        </div>
+                    </div>
+                    <div class="image-container">
+                        <div class="image-label ai-label">Wizja AI</div>
+                        <div class="image-wrapper">
+                            <img src="img/4-1.png" alt="Zdjęcie fresku po przetworzeniu przez AI" onclick="openModal('img/4-1.png', 'Zdjęcie fresku po przetworzeniu przez AI')" />
+                            <div class="fullscreen-icon" onclick="openModal('img/4-1.png', 'Zdjęcie fresku po przetworzeniu przez AI')"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+    
+    <!-- Modal do wyświetlania zdjęć w fullscreen -->
+    <div id="imageModal" class="modal">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <img class="modal-content modal-image" id="modalImage">
+    </div>
+</body>
+</html>
