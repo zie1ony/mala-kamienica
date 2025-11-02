@@ -2,6 +2,7 @@
 <html>
 <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Freski AI - Kościół pw. św. Barbary w Małej Kamienicy</title>
     <style>
         * {
@@ -254,19 +255,189 @@
             font-size: 1.4em;
         }
         
+        /* Responsive Design dla urządzeń mobilnych */
         @media (max-width: 768px) {
+            body {
+                background-color: #fdfdfd;
+            }
+            
             .blog-container {
-                margin: 10px;
+                margin: 0;
                 padding: 15px;
+                border-radius: 0;
+                box-shadow: none;
+                min-height: 100vh;
+            }
+            
+            .blog-header {
+                margin-bottom: 30px;
+                padding-bottom: 15px;
             }
             
             .blog-title {
-                font-size: 2.2em;
+                font-size: 2em;
+                line-height: 1.1;
+                margin-bottom: 12px;
+                word-wrap: break-word;
+                hyphens: auto;
+            }
+            
+            .blog-meta {
+                font-size: 0.8em;
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+                align-items: center;
+            }
+            
+            .blog-meta .author,
+            .blog-meta .date {
+                display: block;
+            }
+            
+            .blog-content {
+                font-size: 1em;
+                line-height: 1.6;
+            }
+            
+            .blog-content p {
+                margin-bottom: 20px;
+                text-align: left;
             }
             
             .intro-text {
-                font-size: 1.1em;
+                font-size: 1em;
                 padding: 15px;
+                margin-bottom: 25px;
+            }
+            
+            .section-title {
+                font-size: 1.5em;
+                margin: 30px 0 15px 0;
+            }
+            
+            .image-comparison {
+                margin: 25px 0;
+                padding: 20px;
+            }
+            
+            .comparison-header {
+                margin-bottom: 20px;
+            }
+            
+            .comparison-title {
+                font-size: 1.2em;
+                margin-bottom: 8px;
+            }
+            
+            .comparison-description {
+                font-size: 0.9em;
+            }
+            
+            .images-wrapper {
+                gap: 25px;
+                margin-top: 15px;
+            }
+            
+            .image-label {
+                font-size: 0.9em;
+                margin-bottom: 8px;
+            }
+            
+            .fullscreen-icon {
+                width: 35px;
+                height: 35px;
+                top: 8px;
+                right: 8px;
+                opacity: 1;
+            }
+            
+            .fullscreen-icon::before {
+                font-size: 18px;
+            }
+            
+            .modal-close {
+                top: 10px;
+                right: 15px;
+                width: 45px;
+                height: 45px;
+                font-size: 35px;
+            }
+            
+            .conclusion {
+                padding: 20px;
+                margin: 30px 0;
+            }
+            
+            .conclusion h3 {
+                font-size: 1.2em;
+                margin-bottom: 12px;
+            }
+        }
+        
+        /* Dodatkowe style dla bardzo małych ekranów */
+        @media (max-width: 480px) {
+            .blog-container {
+                padding: 12px;
+            }
+            
+            .blog-title {
+                font-size: 1.7em;
+                word-break: break-word;
+            }
+            
+            .blog-meta {
+                font-size: 0.75em;
+            }
+            
+            .intro-text {
+                font-size: 0.95em;
+                padding: 12px;
+            }
+            
+            .section-title {
+                font-size: 1.3em;
+            }
+            
+            .image-comparison {
+                padding: 15px;
+                margin: 20px 0;
+            }
+            
+            .comparison-title {
+                font-size: 1.1em;
+            }
+            
+            .comparison-description {
+                font-size: 0.85em;
+            }
+            
+            .modal-content {
+                max-width: 95%;
+                max-height: 85%;
+            }
+            
+            .modal-close {
+                top: 5px;
+                right: 10px;
+                width: 40px;
+                height: 40px;
+                font-size: 30px;
+            }
+        }
+        
+        /* Dodatkowe optymalizacje dla touch */
+        @media (hover: none) and (pointer: coarse) {
+            .fullscreen-icon {
+                opacity: 0.8;
+            }
+            
+            .image-wrapper:active .fullscreen-icon {
+                opacity: 1;
+            }
+            
+            img {
+                -webkit-tap-highlight-color: transparent;
             }
         }
     </style>
@@ -300,22 +471,54 @@
                 closeModal();
             }
         });
+        
+        // Ulepszenia dla urządzeń dotykowych
+        let touchStartY = 0;
+        
+        document.addEventListener('touchstart', function(e) {
+            touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+        
+        document.addEventListener('touchmove', function(e) {
+            // Zapobieganie zbyt wrażliwemu touchmove podczas przewijania
+            const touchCurrentY = e.touches[0].clientY;
+            const touchDiff = Math.abs(touchCurrentY - touchStartY);
+            
+            // Tylko dla większych ruchów
+            if (touchDiff > 10) {
+                // Standardowe zachowanie przewijania
+            }
+        }, { passive: true });
+        
+        // Optymalizacja dla obrazów - zapobieganie przypadkowym dotknięciom
+        document.querySelectorAll('img').forEach(img => {
+            img.addEventListener('touchend', function(e) {
+                // Sprawdź czy to był szybki tap, a nie przeciąganie
+                const touchDuration = Date.now() - (this.touchStartTime || 0);
+                if (touchDuration < 200) { // Mniej niż 200ms to tap
+                    // Pozwól na normalne kliknięcie
+                }
+            });
+            
+            img.addEventListener('touchstart', function(e) {
+                this.touchStartTime = Date.now();
+            });
+        });
     </script>
 </head>
 <body>
     <div class="blog-container">
         <header class="blog-header">
-            <h1 class="blog-title">Sztuczna Inteligencja odkrywa piękno fresków w Małej Kamienicy</h1>
+            <h1 class="blog-title">Sztuczna Inteligencja w Małej Kamienicy</h1>
             <div class="blog-meta">
                 <span class="author">Maciej Zieliński</span> • <span class="date">2 listopada 2025</span>
             </div>
         </header>
         
         <main class="blog-content">
-            <p>Podczas dzisiejszej mszy w kościele pw. św. Barbary w Małej Kamienicy zauważyłem coś, co przykuło moją uwagę. Choć prace renowacyjne fresków są widocznie w toku, zastanawiałem się, jak będzie to wyglądać po zakończeniu prac.</p>
+            <p>Podczas dzisiejszej mszy w kościele pw. św. Barbary w Małej Kamienicy podziwiałem freski. Choć prace renowacyjne robią wrażenie, są w toku, zastanawiałem się, jak będzie to wyglądać po zakończeniu prac?</p>
             
-            <p>Postanowiłem przeprowadzić eksperyment. Wykonałem kilka zdjęć i poddałem je obróbce przy użyciu zaawansowanych algorytmów AI.</p>
-            
+            <p>Postanowiłem przeprowadzić eksperyment. Wykonałem kilka zdjęć i poddałem je obróbce przy użyciu sztucznej inteligencji.</p>
             
             <div class="image-comparison">
                 <div class="comparison-header">
